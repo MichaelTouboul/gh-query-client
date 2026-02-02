@@ -33,7 +33,8 @@ export abstract class AbstractGitHubSearchClient<T, P extends SearchParams = Sea
     _headers: Record<string, string>,
     _params: P,
   ): void {
-    // hook for subclasses that need special media types or headers
+    // hook for subclasses that need special media types or headers.
+    // mutate in place; keep Authorization and User-Agent unless you explicitly need to override them.
   }
 
   async search(params: P): Promise<SearchResult<T>> {

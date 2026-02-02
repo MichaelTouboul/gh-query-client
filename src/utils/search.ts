@@ -19,6 +19,11 @@ export function validatePagination(params: SearchParams): {
   return { page, perPage };
 }
 
+/**
+ * Build a /search/{kind} URL with validated pagination.
+ * Note: GitHub enforces a 1000-result window ((page-1)*per_page < 1000) and per-endpoint rate limits
+ * (e.g., commits search 10 req/min). Callers should pace requests accordingly.
+ */
 export function buildSearchUrl(
   baseUrl: string,
   kind: SearchKind,
@@ -26,6 +31,9 @@ export function buildSearchUrl(
 ): URL {
   const { page, perPage } = validatePagination(params);
   const q = buildQuery(params.q);
+  if (!q) {
+    throw new RangeError("q must be a non-empty query");
+  }
   const url = new URL(`${baseUrl.replace(/\/+$/, "")}/search/${kind}`);
   url.searchParams.set("q", q);
   url.searchParams.set("page", String(page));
