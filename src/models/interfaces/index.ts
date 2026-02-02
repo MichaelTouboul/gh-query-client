@@ -1,0 +1,13 @@
+export { SearchParams } from "./SearchParams.interface";
+export { ClientOptions } from "./ClientOptions.interface";
+export { SearchResult } from "./SearchResult.interface";
+export { TextMatch } from "./TextMatch.interface";
+export { RepoOwner } from "./RepoOwner.interface";
+export { Repository } from "./Repository.interface";
+export { User } from "./User.interface";
+export { Issue } from "./Issue.interface";
+export { CodeItem } from "./CodeItem.interface";
+export { CommitItem } from "./Commit.interface";
+export { LabelItem } from "./Label.interface";
+export { TopicItem } from "./Topic.interface";
+export { LabelSearchParams } from "./LabelSearchParams.interface";
