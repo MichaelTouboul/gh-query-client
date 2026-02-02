@@ -29,6 +29,13 @@ export abstract class AbstractGitHubSearchClient<T, P extends SearchParams = Sea
     // hook for subclasses that need extra query params
   }
 
+  protected customizeHeaders(
+    _headers: Record<string, string>,
+    _params: P,
+  ): void {
+    // hook for subclasses that need special media types or headers
+  }
+
   async search(params: P): Promise<SearchResult<T>> {
     const url = buildSearchUrl(this.baseUrl, this.kind, params);
     this.customizeUrl(url, params);
@@ -42,6 +49,7 @@ export abstract class AbstractGitHubSearchClient<T, P extends SearchParams = Sea
     if (this.token) {
       headers.Authorization = `${this.authScheme} ${this.token}`;
     }
+    this.customizeHeaders(headers, params);
 
     const res = await fetch(url, {
       method: "GET",
